@@ -2,7 +2,6 @@ CREATE DATABASE IF NOT EXISTS `App_Cobro`;
 
 USE `App_Cobro`;
 
-
 CREATE TABLE IF NOT EXISTS `User` (
   `dni` int PRIMARY KEY,
   `name` varchar(25),
