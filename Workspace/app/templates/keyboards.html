@@ -20,10 +20,10 @@
             <div class="collapse navbar-collapse" id="navbarNavDropdown">
                 <ul class="navbar-nav">
                     <li class="nav-item">
-                        <a class="nav-link active" aria-current="page" href="#">Home</a>
+                        <a class="nav-link active" aria-current="page" href="{{url_for('main')}}">Home</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="#">Iniciar Sesion</a>
+                        <a class="nav-link" href="{{url_for('login')}}">Iniciar Sesion</a>
                     </li>
                 </ul>
             </div>
@@ -32,10 +32,20 @@
 
     <main>
         <form class="row g-3" method="POST" action="/comprar">
-            <div class="col-md-6">
-                <label for="inputProducto" class="form-label">Producto</label>
-                <input type="text" class="form-control" id="inputProducto" name="producto" required>
-            </div>
+            <select id="inputPago" class="form-select" name="producto" required">
+                <option selected>Productos</option>
+                <option value="Teclado Gamer Redragon Kumara K552 RGB">Teclado Gamer Redragon Kumara K552 RGB</option>
+                <option value="Teclado Mecánico HyperX Alloy Origins Core">Teclado Mecánico HyperX Alloy Origins Core</option>
+                <option value="Teclado Logitech G Pro X">Teclado Logitech G Pro X</option>
+                <option value="Teclado Razer BlackWidow V3">Teclado Razer BlackWidow V3</option>
+                <option value="Teclado Corsair K60 RGB Pro">Teclado Corsair K60 RGB Pro</option>
+                <option value="Teclado SteelSeries Apex 5 Hybrid">Teclado SteelSeries Apex 5 Hybrid</option>
+                <option value="Teclado Asus ROG Strix Scope RX">Teclado Asus ROG Strix Scope RX</option>
+                <option value="Teclado Cooler Master CK552">Teclado Cooler Master CK552</option>
+                <option value="Teclado Ducky One 2 Mini RGB">Teclado Ducky One 2 Mini RGB</option>
+                <option value="Teclado Keychron K6 Wireless">Teclado Keychron K6 Wireless</option>
+            </select>
+
             <div class="col-md-3">
                 <label for="inputCantidad" class="form-label">Cantidad</label>
                 <input type="number" class="form-control" id="inputCantidad" name="cantidad" min="1" required>

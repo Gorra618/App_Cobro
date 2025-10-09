@@ -20,10 +20,10 @@
             <div class="collapse navbar-collapse" id="navbarNavDropdown">
                 <ul class="navbar-nav">
                     <li class="nav-item">
-                        <a class="nav-link active" aria-current="page" href="#">Home</a>
+                        <a class="nav-link active" aria-current="page" href="{{url_for('main')}}">Home</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="#">Iniciar Sesion</a>
+                        <a class="nav-link" href="{{url_for('login')}}">Iniciar Sesion</a>
                     </li>
                 </ul>
             </div>
@@ -31,7 +31,37 @@
     </nav>
 
     <main>
+        <form class="row g-3" method="POST" action="/comprar">
+            <select id="inputPago" class="form-select" name="producto" required">
+                <option selected>Celulares</option>
+                <option value="iPhone 15 Pro Max">iPhone 15 Pro Max</option>
+                <option value="Samsung Galaxy S24 Ultra">Samsung Galaxy S24 Ultra</option>
+                <option value="Google Pixel 8 Pro">Google Pixel 8 Pro</option>
+                <option value="Xiaomi 14 Ultra">Xiaomi 14 Ultra</option>
+                <option value="OnePlus 12">OnePlus 12</option>
+                <option value="Motorola Edge 50 Pro">Motorola Edge 50 Pro</option>
+                <option value="Nothing Phone (2)">Nothing Phone (2)</option>
+                <option value="Sony Xperia 1 VI">Sony Xperia 1 VI</option>
+                <option value="Huawei P60 Pro">Huawei P60 Pro</option>
+                <option value="Realme GT 5">Realme GT 5</option>
+            </select>
 
+            <div class="col-md-3">
+                <label for="inputCantidad" class="form-label">Cantidad</label>
+                <input type="number" class="form-control" id="inputCantidad" name="cantidad" min="1" required>
+            </div>
+            <div class="col-md-3">
+                <label for="inputPago" class="form-label">Método de Pago</label>
+                <select id="inputPago" class="form-select" name="pago" required>
+                    <option value="">Elige...</option>
+                    <option value="efectivo">Efectivo</option>
+                    <option value="tarjeta">Tarjeta</option>
+                </select>
+            </div>
+            <div class="col-12">
+                <button type="submit" class="btn btn-primary">Comprar</button>
+            </div>
+        </form>
     </main>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
