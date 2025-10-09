@@ -22,9 +22,18 @@
                     <li class="nav-item">
                         <a class="nav-link active" aria-current="page" href="{{url_for('main')}}">Home</a>
                     </li>
+                    {% if session.get('usuario') %}
                     <li class="nav-item">
-                        <a class="nav-link" href="{{url_for('login')}}">Iniciar Sesion</a>
+                        <span class="nav-link">Hola, {{ session.get('nombre') }}</span>
                     </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url_for('logout') }}">Cerrar Sesión</a>
+                    </li>
+                    {% else %}
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{url_for('login')}}">Iniciar Sesión</a>
+                    </li>
+                    {% endif %}
                 </ul>
             </div>
         </div>
@@ -32,10 +41,11 @@
 
     <main>
         <form class="row g-3" method="POST" action="/comprar">
-            <select id="inputPago" class="form-select" name="producto" required">
+            <select id="inputPago" class="form-select" name="producto" required>
                 <option selected>Productos</option>
                 <option value="Teclado Gamer Redragon Kumara K552 RGB">Teclado Gamer Redragon Kumara K552 RGB</option>
-                <option value="Teclado Mecánico HyperX Alloy Origins Core">Teclado Mecánico HyperX Alloy Origins Core</option>
+                <option value="Teclado Mecánico HyperX Alloy Origins Core">Teclado Mecánico HyperX Alloy Origins Core
+                </option>
                 <option value="Teclado Logitech G Pro X">Teclado Logitech G Pro X</option>
                 <option value="Teclado Razer BlackWidow V3">Teclado Razer BlackWidow V3</option>
                 <option value="Teclado Corsair K60 RGB Pro">Teclado Corsair K60 RGB Pro</option>
@@ -49,14 +59,6 @@
             <div class="col-md-3">
                 <label for="inputCantidad" class="form-label">Cantidad</label>
                 <input type="number" class="form-control" id="inputCantidad" name="cantidad" min="1" required>
-            </div>
-            <div class="col-md-3">
-                <label for="inputPago" class="form-label">Método de Pago</label>
-                <select id="inputPago" class="form-select" name="pago" required>
-                    <option value="">Elige...</option>
-                    <option value="efectivo">Efectivo</option>
-                    <option value="tarjeta">Tarjeta</option>
-                </select>
             </div>
             <div class="col-12">
                 <button type="submit" class="btn btn-primary">Comprar</button>
