@@ -7,7 +7,6 @@ import traceback
 app = Flask(__name__)
 app.secret_key = "tu_clave_secreta"
 
-# Asegúrate de tener el Access Token en tu entorno
 access_token = os.getenv("MERCADOPAGO_ACCESS_TOKEN")
 if not access_token:
     raise Exception(
@@ -82,7 +81,7 @@ def signup():
         password = request.form["password"]
         credit_card = request.form["credit_card"]
         expiring_date = request.form["expiring_date"]
-        cvv = request.form["cvv"]  # corregido de CVV a cvv
+        cvv = request.form["cvv"]
 
         conn = get_db_connection()
         cursor = conn.cursor()
@@ -144,12 +143,11 @@ def comprar():
             }
         ],
         "back_urls": back_urls,
-        "auto_return": "approved",
     }
 
     try:
         preference_response = sdk.preference().create(preference_data)
-        print("💡 Respuesta completa de Mercado Pago:", preference_response)
+        print("Respuesta completa de Mercado Pago:", preference_response)
 
         if (
             "response" in preference_response
@@ -162,7 +160,7 @@ def comprar():
             return redirect(url_for("main"))
 
     except Exception as e:
-        print("⚠️ Error al crear la preferencia:", e)
+        print(" Error al crear la preferencia:", e)
         traceback.print_exc()
         flash("Error al generar el checkout. Revisa la consola.", "danger")
         return redirect(url_for("main"))
